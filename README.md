@@ -60,3 +60,14 @@ MongoDB Atlas
 ## Sample Policy numbers
 
 Policy numbers : POL10025, POL10026, POL10027
+
+## Application Screenshots
+
+### Welcome Screen
+![InsureMate Welcome Screen](frontend/screenshots/landing-screen.png)
+
+### Policy Details and Agent Tool Execution
+![Policy Details](frontend/screenshots/policy-details.png)
+
+### Plan Change Request and Approval Workflow
+![Plan Change Request](frontend/screenshots/plan-change-request.png)
