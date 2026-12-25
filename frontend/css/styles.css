@@ -1,0 +1,300 @@
+
+/* Global typography */
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Github profile styling*/
+
+.github-link {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+
+/* Scrollbar styling */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 10px;
+}
+
+
+/* Suggested question buttons */
+
+.suggestion-btn {
+    padding: 14px;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    background: #111827;
+    color: #d1d5db;
+    font-size: 13px;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.suggestion-btn:hover {
+    border-color: #14b8a6;
+    background: #172b32;
+}
+
+
+
+
+/* =====================================
+   CHAT MESSAGE LAYOUT
+===================================== */
+
+#chat-messages {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.message-row {
+    display: flex !important;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.message-row.user {
+    justify-content: flex-end !important;
+}
+
+.message-row.assistant {
+    justify-content: flex-start !important;
+}
+
+.message-bubble {
+    display: block;
+    width: fit-content;
+    max-width: 78%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.user-message {
+    background: #0d9488 !important;
+    color: #ffffff !important;
+    border-bottom-right-radius: 4px;
+}
+
+.assistant-message {
+    background: #1e293b !important;
+    color: #e5e7eb !important;
+    border: 1px solid #334155;
+    border-bottom-left-radius: 4px;
+}
+
+/* Markdown formatting */
+
+.assistant-message p {
+    margin-bottom: 10px;
+}
+
+.assistant-message p:last-child {
+    margin-bottom: 0;
+}
+
+.assistant-message strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.assistant-message ul,
+.assistant-message ol {
+    margin: 8px 0 12px 22px;
+}
+
+.assistant-message ul {
+    list-style: disc;
+}
+
+.assistant-message ol {
+    list-style: decimal;
+}
+
+.assistant-message li {
+    margin-bottom: 5px;
+}
+
+
+/* Mobile-friendly message width */
+
+@media (max-width: 640px) {
+    .message-bubble {
+        max-width: 92%;
+    }
+}
+
+
+
+/* Guided sample prompts */
+
+.sample-prompt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #d1d5db;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.sample-prompt:hover {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.prompt-icon {
+    font-size: 17px;
+    margin-top: 2px;
+}
+
+.sample-prompt strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.sample-prompt small {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+
+
+/* =====================================
+   TYPING ANIMATION
+===================================== */
+
+.typing-bubble {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+}
+
+.typing-bubble span {
+    width: 7px;
+    height: 7px;
+    background: #2dd4bf;
+    border-radius: 50%;
+    animation: typing 1.2s infinite ease-in-out;
+}
+
+.typing-bubble span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-bubble span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.typing-bubble small {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-left: 8px;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE DASHBOARD
+===================================== */
+
+/* Tablet screens */
+@media (max-width: 1100px) {
+
+    #activity-panel {
+        display: none;
+    }
+
+    #sidebar {
+        width: 230px;
+        flex-shrink: 0;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+
+}
+
+
+/* Mobile screens */
+@media (max-width: 640px) {
+
+    #sidebar {
+        display: none;
+    }
+
+    main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    main > header {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #chat-messages {
+        padding: 16px;
+    }
+
+    main > footer {
+        padding: 12px;
+    }
+
+    .message-bubble {
+        max-width: 94%;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    #message-input {
+        min-width: 0;
+    }
+
+    #send-btn {
+        padding: 10px 16px;
+    }
+
+}

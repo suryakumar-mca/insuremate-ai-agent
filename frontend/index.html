@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InsureMate | AI Insurance Assistant</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="/frontend/css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            400: "#2dd4bf",
+                            500: "#14b8a6",
+                            600: "#0d9488"
+                        },
+                        surface: {
+                            900: "#0b1120",
+                            800: "#111827",
+                            700: "#1e293b"
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface-900 text-gray-100 min-h-screen">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="w-64 bg-surface-800 border-r border-gray-700/50 flex flex-col">
+
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-700/50">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-10 h-10 rounded-xl bg-brand-500
+                                flex items-center justify-center">
+
+                        <span class="text-xl font-bold text-gray-950">I</span>
+
+                    </div>
+
+                    <div>
+                        <h1 class="text-lg font-semibold">InsureMate</h1>
+                        <p class="text-xs text-gray-400">AI Insurance Assistant</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- New Chat -->
+            <div class="p-4">
+
+                <button id="new-chat-btn"
+                    class="w-full bg-brand-500 hover:bg-brand-600
+                           text-gray-950 font-semibold rounded-lg
+                           px-4 py-3 transition">
+
+                    + New Conversation
+
+                </button>
+
+            </div>
+
+            <!-- Conversation History -->
+            
+                <!-- Guided examples and conversation history -->
+
+                <div class="px-4 flex-1 overflow-y-auto">
+
+                    <p class="text-xs uppercase tracking-wider
+                            text-gray-500 mb-3">
+                        TRY ASKING
+                    </p>
+
+                    <div id="sample-prompts" class="space-y-2">
+
+                        <!-- Policy lookup -->
+                        <button class="sample-prompt"
+                            data-message="Check the details of policy POL10025.">
+
+                            <span class="prompt-icon">📄</span>
+
+                            <span>
+                                <strong>Check my policy</strong>
+                                <small>View policy details and status</small>
+                            </span>
+
+                        </button>
+
+                        <button class="sample-prompt"
+                            data-message="Check the details of policy POL10026. What is its expiry date?">
+
+                            <span class="prompt-icon">📅</span>
+
+                            <span>
+                                <strong>Policy expiry date</strong>
+                                <small>Ask follow-up questions</small>
+                            </span>
+
+                        </button>
+
+
+                        <!-- Quotation -->
+                        <button class="sample-prompt"
+                            data-message="Generate a health insurance quotation for Arun Kumar, age 30, with coverage of 1000000.">
+
+                            <span class="prompt-icon">💰</span>
+
+                            <span>
+                                <strong>Get a quotation</strong>
+                                <small>Calculate an estimated premium</small>
+                            </span>
+
+                        </button>
+
+
+                        <!-- Claims -->
+                        <button class="sample-prompt"
+                            data-message="What documents are required for a vehicle insurance claim?">
+
+                            <span class="prompt-icon">📋</span>
+
+                            <span>
+                                <strong>Claim requirements</strong>
+                                <small>Find required claim documents</small>
+                            </span>
+
+                        </button>
+
+
+                        <!-- Plan change -->
+                        <button class="sample-prompt"
+                            data-message="I want to submit a plan change request for policy POL10025 to Premium Health because I need better medical coverage.">
+
+                            <span class="prompt-icon">🔄</span>
+
+                            <span>
+                                <strong>Change my plan</strong>
+                                <small>Submit a request for approval</small>
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="border-t border-gray-700/50 my-5"></div>
+
+                    <p class="text-xs uppercase tracking-wider
+                            text-gray-500 mb-3">
+                        CONVERSATIONS
+                    </p>
+
+                    <div id="conversation-list" class="space-y-2">
+
+                        <!-- Active conversation appears here -->
+
+                    </div>
+
+</div>
+
+
+            <!-- Footer -->
+            <div class="p-4 border-t border-gray-700/50">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-9 h-9 rounded-full bg-gray-700
+                                flex items-center justify-center">
+
+                        <span class="text-sm">U</span>
+
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-medium">Demo User</p>
+                        <p class="text-xs text-gray-400">Customer Portal</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col min-w-0">
+
+            <!-- Header -->
+            <header class="h-16 border-b border-gray-700/50
+                           flex items-center justify-between px-6">
+
+                <div>
+                    <h2 class="font-semibold">Customer Support</h2>
+                    <p class="text-xs text-gray-400">
+                        Your personal insurance assistant
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+
+                    <span class="w-2 h-2 rounded-full bg-green-400"></span>
+
+                    <span class="text-sm text-gray-400">
+                        AI Assistant Online
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- Chat Messages -->
+            <section id="chat-messages"
+                class="flex-1 overflow-y-auto p-6">
+
+                <!-- Welcome screen -->
+                <div id="welcome-screen"
+                     class="h-full flex flex-col items-center
+                            justify-center text-center">
+
+                    <div class="w-16 h-16 rounded-2xl
+                                bg-brand-500/10 border border-brand-500/20
+                                flex items-center justify-center mb-6">
+
+                        <span class="text-3xl">✦</span>
+
+                    </div>
+
+                    <h2 class="text-2xl font-semibold mb-3">
+                        Welcome to InsureMate
+                    </h2>
+
+                    <p class="text-gray-400 max-w-md mb-8">
+                        Your AI-powered insurance assistant.
+                        Ask about policies, quotations, claims
+                        or plan changes.
+                    </p>
+
+                    <!-- Suggested Questions -->
+                    <div class="grid grid-cols-2 gap-3 max-w-xl w-full">
+
+                        <button class="suggestion-btn"
+                            data-message="Check the details of policy POL10025.">
+
+                            Check my policy
+
+                        </button>
+
+                        <button class="suggestion-btn"
+                            data-message="What documents are required for a vehicle insurance claim?">
+
+                            Claim documents
+
+                        </button>
+
+                        <button class="suggestion-btn"
+                            data-message="Generate a health insurance quotation for Arun Kumar, age 30, with coverage of 1000000.">
+
+                            Get a quotation
+
+                        </button>
+
+                        <button class="suggestion-btn"
+                            data-message="I want to submit a plan change request for policy POL10025.">
+
+                            Change my plan
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Actual messages will be added here by JavaScript -->
+
+            </section>
+
+
+            <!-- Message Input -->
+            <footer class="p-5 border-t border-gray-700/50">
+
+                <div class="max-w-4xl mx-auto">
+
+                    <div class="flex items-end gap-3
+                                bg-surface-800 border border-gray-700
+                                rounded-xl p-3">
+
+                        <textarea
+                            id="message-input"
+                            rows="1"
+                            placeholder="Ask InsureMate anything..."
+                            class="flex-1 bg-transparent resize-none
+                                   outline-none text-sm
+                                   placeholder-gray-500
+                                   max-h-32"
+                        ></textarea>
+
+                        <button id="send-btn"
+                            class="bg-brand-500 hover:bg-brand-600
+                                   text-gray-950 rounded-lg px-5 py-2
+                                   font-semibold transition">
+
+                            Send
+
+                        </button>
+
+                    </div>
+
+                    <p class="text-center text-xs text-gray-500 mt-3">
+                        Built with ❤️ by 
+                        <a href="https://github.com/suryakumar-mca" class="github-link" target="_blank" rel="noopener noreferrer">Suryakumar.</a>
+                        
+                    </p>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+
+        <!-- ACTIVITY PANEL -->
+        <aside id="activity-panel"
+            class="w-80 bg-surface-800 border-l border-gray-700/50
+                   flex flex-col">
+
+            <div class="p-5 border-b border-gray-700/50">
+
+                <h2 class="font-semibold">Agent Activity</h2>
+
+                <p class="text-xs text-gray-400 mt-1">
+                    Live tool execution details
+                </p>
+
+            </div>
+
+            <div class="p-5 flex-1 overflow-y-auto">
+
+                <div id="activity-content">
+
+                    <div class="text-center text-gray-500 mt-20">
+
+                        <div class="text-3xl mb-3">⚙</div>
+
+                        <p class="text-sm">No activity yet</p>
+
+                        <p class="text-xs mt-2">
+                            Tool executions will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Application JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+    <script src="/frontend/js/app.js"></script>
+
+</body>
+</html>
