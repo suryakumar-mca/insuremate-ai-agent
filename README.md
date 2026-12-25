@@ -56,8 +56,9 @@ Backend Services
  |
  v
 MongoDB Atlas
+```
 
-## Sample Policy numbers
+## Sample Policy numbers to interact with application
 
 Policy numbers : POL10025, POL10026, POL10027
 
